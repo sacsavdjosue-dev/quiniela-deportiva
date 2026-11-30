@@ -1,0 +1,15 @@
+/* QuiniFut · Axo oficial (2026). Exclusivamente presentacional. */
+.axo-banner{--axo-lime:#c9fa24;display:flex;align-items:center;gap:12px;min-width:0;background:linear-gradient(115deg,#0a2034,#173d45 70%,#112c34);color:#fff;border:1px solid #668843;border-radius:14px;padding:10px 12px;margin:12px 0;box-shadow:0 6px 18px #0003;font-family:system-ui,Arial,sans-serif;position:relative;overflow:hidden}
+.axo-banner::after{content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#b8f52d,#f99322);pointer-events:none}
+.axo-banner img{width:83px;height:111px;object-fit:cover;object-position:50% 27%;border-radius:10px;flex:none;border:1px solid #49765b}
+.axo-banner__body{min-width:0;flex:1}
+.axo-banner__name{display:block;color:var(--axo-lime);font-size:13px;font-weight:900;letter-spacing:.025em;margin:0 0 3px}
+.axo-banner__title{display:block;font-size:clamp(14px,3.4vw,18px);line-height:1.2;font-weight:850;margin:0 0 4px}
+.axo-banner__text{display:block;font-size:12px;line-height:1.45;color:#e2f0eb;margin:0}
+.axo-banner--compact{padding:9px;gap:10px}
+.axo-banner--compact img{width:62px;height:78px}
+.axo-banner--compact .axo-banner__title{font-size:15px}
+.axo-banner--compact .axo-banner__text{font-size:12px}
+@media(min-width:750px){.axo-banner{gap:17px;padding:12px 17px}.axo-banner img{width:98px;height:118px}}
+@media(max-width:360px){.axo-banner img{width:60px;height:84px}.axo-banner__text{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.axo-banner{animation:axo-appear .3s ease-out}@keyframes axo-appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
