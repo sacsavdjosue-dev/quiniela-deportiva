@@ -53,11 +53,14 @@
       }
       new MutationObserver(updateSuccess).observe(status,{childList:true,characterData:true,subtree:true});updateSuccess();
     }
-    const gate=document.getElementById('roundAccessMessage');
+    const gate=document.getElementById('roundAccessNotice');
     const user=document.getElementById('user');
     function updateClosed(){
       // Si existe el guard de la jornada, nos guiamos por su estado visual.
-      const closed=!!user?.classList.contains('round-locked') && !/verificando|conexión|verificar/i.test(gate?.textContent||'');
+     
+const closed=!!user?.classList.contains('round-access-locked') &&
+  /JORNADA CERRADA/i.test(gate?.textContent||'');
+
       let card=document.getElementById('axoClosedWidget');
       if(closed){
         if(!card){after(user.querySelector('.hero'),'cerrada','axoClosedWidget',true);card=document.getElementById('axoClosedWidget')}
