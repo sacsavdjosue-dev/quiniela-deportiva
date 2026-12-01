@@ -1,15 +1,17 @@
-/* QuiniFut · Axo oficial (2026). Exclusivamente presentacional. */
-.axo-banner{--axo-lime:#c9fa24;display:flex;align-items:center;gap:12px;min-width:0;background:linear-gradient(115deg,#0a2034,#173d45 70%,#112c34);color:#fff;border:1px solid #668843;border-radius:14px;padding:10px 12px;margin:12px 0;box-shadow:0 6px 18px #0003;font-family:system-ui,Arial,sans-serif;position:relative;overflow:hidden}
-.axo-banner::after{content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#b8f52d,#f99322);pointer-events:none}
-.axo-banner img{width:83px;height:111px;object-fit:cover;object-position:50% 27%;border-radius:10px;flex:none;border:1px solid #49765b}
-.axo-banner__body{min-width:0;flex:1}
-.axo-banner__name{display:block;color:var(--axo-lime);font-size:13px;font-weight:900;letter-spacing:.025em;margin:0 0 3px}
-.axo-banner__title{display:block;font-size:clamp(14px,3.4vw,18px);line-height:1.2;font-weight:850;margin:0 0 4px}
-.axo-banner__text{display:block;font-size:12px;line-height:1.45;color:#e2f0eb;margin:0}
-.axo-banner--compact{padding:9px;gap:10px}
-.axo-banner--compact img{width:62px;height:78px}
-.axo-banner--compact .axo-banner__title{font-size:15px}
-.axo-banner--compact .axo-banner__text{font-size:12px}
-@media(min-width:750px){.axo-banner{gap:17px;padding:12px 17px}.axo-banner img{width:98px;height:118px}}
-@media(max-width:360px){.axo-banner img{width:60px;height:84px}.axo-banner__text{font-size:11px}}
-@media(prefers-reduced-motion:no-preference){.axo-banner{animation:axo-appear .3s ease-out}@keyframes axo-appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
+/* QUINIFUT AXO V2 — sin recortes, imágenes individuales y soporte móvil */
+.axo-banner{display:flex;align-items:center;gap:12px;max-width:100%;min-width:0;overflow:visible;padding:12px 14px;margin:12px 0;border:1px solid #a2de32;border-bottom:3px solid #d5f235;border-radius:14px;background:linear-gradient(115deg,#102238,#143e48);color:#fff;box-sizing:border-box}
+.axo-banner__picture{width:112px;height:140px;flex:0 0 112px;display:flex;align-items:center;justify-content:center;overflow:visible;background:transparent}
+.axo-banner__image{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center center!important;clip-path:none!important;border-radius:0!important;background:transparent!important}
+.axo-banner__body{min-width:0;flex:1;overflow-wrap:anywhere}
+.axo-banner__name{display:block;color:#d5f235;font-size:12px;font-weight:900;letter-spacing:.03em}
+.axo-banner__title{display:block;font-size:clamp(15px,3.6vw,20px);line-height:1.2;margin:4px 0 5px;color:#fff}
+.axo-banner__text{margin:0;color:#e5f2f2;font-size:13px;line-height:1.45}
+.axo-banner--compact{padding:10px;gap:10px}
+.axo-banner--compact .axo-banner__picture{width:86px;flex-basis:86px;height:106px}
+.axo-banner--compact .axo-banner__title{font-size:16px}
+.axo-banner--light{background:linear-gradient(115deg,#102238,#19525a);color:#fff}
+.axo-banner--light .axo-banner__text{color:#eef7f6}
+#axoHomeWidget,#axoPickWidget{margin:9px 8px}
+#axoSuccessWidget[hidden],#axoClosedWidget[hidden]{display:none!important}
+@media(max-width:420px){.axo-banner{gap:8px;padding:9px}.axo-banner__picture{width:88px;flex-basis:88px;height:110px}.axo-banner--compact .axo-banner__picture{width:70px;flex-basis:70px;height:88px}.axo-banner__name{font-size:10px}.axo-banner__title{font-size:15px}.axo-banner__text{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.axo-banner__image{transition:transform .18s ease}.axo-banner:hover .axo-banner__image{transform:translateY(-2px)}}
