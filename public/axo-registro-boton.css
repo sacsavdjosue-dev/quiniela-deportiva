@@ -1,0 +1,31 @@
+/* Imagen individual junto al botón; nunca recortar la mascota. */
+.axo-register-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.axo-register-action > button.primary {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 52px;
+  white-space: normal;
+  line-height: 1.2;
+}
+.axo-register-mascot {
+  width: 84px;
+  height: 98px;
+  flex: 0 0 84px;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+.axo-register-mascot[hidden] { display: none !important; }
+@media (max-width: 420px) {
+  .axo-register-action { gap: 5px; }
+  .axo-register-mascot { width: 66px; height: 80px; flex-basis: 66px; }
+  .axo-register-action > button.primary { font-size: 12px; padding: 9px 5px; }
+}
