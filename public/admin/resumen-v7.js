@@ -149,6 +149,11 @@
     };
   }
   mount();
+  // QUINIFUT_ADMIN_V7_1_1_AUTO_REFRESH: recargar resumen al guardar un abono.
+  document.addEventListener('quinifut:payment-updated', () => {
+    const panel = document.getElementById('qfAdminOverviewV5');
+    if (panel) void refresh(panel);
+  });
   document.addEventListener('visibilitychange',() => {
     if (!document.hidden) {
       const panel = document.getElementById('qfAdminOverviewV5');

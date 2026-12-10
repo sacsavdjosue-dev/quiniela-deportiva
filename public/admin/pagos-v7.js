@@ -475,6 +475,8 @@
       if (result.bet_status) newAccount.status = result.bet_status;
       else newAccount.status = Number(newAccount.balance_cents) <= 0 ? 'pagada' : 'recibida';
       setCardData(card,newAccount);
+      // QUINIFUT_ADMIN_V7_1_1_AUTO_REFRESH: pago confirmado por el servidor.
+      document.dispatchEvent(new CustomEvent('quinifut:payment-updated', {detail:{folio}}));
       inlineMessage(card,
         (result.replayed ? 'Este abono ya estaba registrado: no se duplicó. ' : 'Abono registrado y VALIDADO automáticamente. ') +
         'Importe: ' + format(cents) + ' · Estatus: ' + newAccount.status.toUpperCase() +
