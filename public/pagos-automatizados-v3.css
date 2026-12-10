@@ -1,0 +1,23 @@
+/* QuiniFut: gestión de abonos validados en un solo paso V3 */
+#paymentControlPanel .qf-payment-card{padding:14px;margin:11px 0;border-radius:12px}
+#paymentControlPanel .qf-payment-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#paymentControlPanel .qf-payment-heading>strong{font-size:14px;overflow-wrap:anywhere}
+#paymentControlPanel .qf-payment-state{font-size:10px;font-weight:900;letter-spacing:.025em;padding:5px 9px;border:1px solid;border-radius:99px}
+#paymentControlPanel .qf-state-pendiente{color:#ffd29a;border-color:#bd8642;background:#5a3b21}
+#paymentControlPanel .qf-state-recibida{color:#fff3ac;border-color:#b99a34;background:#64531e}
+#paymentControlPanel .qf-state-pagada{color:#baf4bd;border-color:#458d50;background:#234e2a}
+#paymentControlPanel .qf-state-validada{color:#9ee9b4;border-color:#347a53;background:#1d4730}
+#paymentControlPanel .qf-payment-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+#paymentControlPanel .qf-payment-numbers>div{background:#102537;border:1px solid #3b5a6c;border-radius:8px;padding:9px;min-width:0}
+#paymentControlPanel .qf-payment-numbers small{display:block;font-size:10px;color:#c3d6e4}
+#paymentControlPanel .qf-payment-numbers strong{display:block;font-size:14px;margin-top:4px;overflow-wrap:anywhere;color:white}
+#paymentControlPanel .qf-payment-partial{color:#fff0ac;font-size:11px;font-weight:650}
+#paymentControlPanel .qf-payment-actions button{min-width:0;flex:1 1 155px}
+#paymentControlPanel .qf-validate-button{border:1px solid #a5d15e;background:#d5f235;color:#102238;font-weight:900}
+#paymentControlPanel .qf-payment-more button{font-size:11px;background:#244356;color:#dbe8f1}
+@media(min-width:700px){#paymentControlPanel .qf-payment-numbers{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){#paymentControlPanel .qf-payment-card{padding:9px}#paymentControlPanel .qf-payment-state{font-size:9px}#paymentControlPanel .qf-payment-numbers strong{font-size:13px}}
+#paymentControlPanel .qf-payment-save-result{font-size:12px;line-height:1.5;font-weight:750;color:#baf4bd;border-left:3px solid #6dda77;padding:4px 8px;margin:10px 0}
+#paymentControlPanel .qf-payment-save-result:empty{display:none}
+#paymentControlPanel .qf-payment-save-result.qf-payment-error{color:#ffd19d;border-left-color:#ffb75b}
+#paymentControlPanel .qf-payment-legacy{font-size:11px;line-height:1.5;color:#ffce92}
