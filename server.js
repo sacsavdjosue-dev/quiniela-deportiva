@@ -170,7 +170,8 @@ app.post('/api/admin/rounds/:id/activate',requireAdmin,async(req,res,next)=>{con
  }catch(e){await client.query('ROLLBACK');next(e)}finally{client.release()}
 });
 app.get('/api/admin/bets',requireAdmin,async(req,res,next)=>{try{const r=await pool.query('SELECT * FROM bets ORDER BY id DESC LIMIT 2000');res.json(r.rows)}catch(e){next(e)}});
-app.patch('/api/admin/bets/:folio',requireAdmin,async(req,res,next)=>{try{const {status}=req.body||{};if(!['pendiente','recibida','pagada','validada'].includes(status))return res.status(400).json({error:'Estado inválido'});const result=await pool.query('UPDATE bets SET status=$1, updated_at=now() WHERE folio=$2',[status,req.params.folio]);if(!result.rowCount)return res.status(404).json({error:'Folio no encontrado'});res.json({ok:true})}catch(e){next(e)}});
+// ADMINISTRACION_V6_DEPURACION: no permitir cambios manuales que contradigan los abonos.
+app.patch('/api/admin/bets/:folio',requireAdmin,(_req,res)=>res.status(409).json({error:'El estatus se calcula con los abonos registrados. Utiliza Quinielas y Pagos para registrar, liquidar o anular un movimiento.'}));
 installPaymentAutomation(app,pool,requireAdmin);
 await installPayments(app,pool,requireAdmin);
 await reconcilePaymentStatuses(pool);
