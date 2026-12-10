@@ -1,0 +1,18 @@
+name: Verificar administracion V7
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  admin-v7:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Comprobar panel administrativo
+        run: node scripts/check-admin-v7.mjs
+      - name: Comprobar sintaxis del servidor
+        run: node --check server.js
