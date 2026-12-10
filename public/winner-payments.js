@@ -65,7 +65,7 @@ async function loadWinnerPaymentReview(id){
     const review=data.paymentReview;
     if(!review)throw Error('El servidor aun no tiene instalada la conciliacion de pagos.');
     label.textContent=data.round.name+' · '+(data.status==='final'?'RESULTADOS FINALES':'RESULTADOS PROVISIONALES')+
-      ' · '+data.rankings.length+' participaciones · '+review.summary.totalCandidates+' primer(os) lugar(es) por aciertos';
+      ' · '+data.rankings.length+' quinielas · '+review.summary.totalCandidates+' primer(os) lugar(es) por aciertos';
     if(data.status!=='final'){
       list.append(node('p','La jornada aún es provisional. Se muestran pagos para revisión, pero no se deben confirmar ganadores.', 'hint warning'));
     }
@@ -75,10 +75,10 @@ async function loadWinnerPaymentReview(id){
     }
     list.append(node('h3','Primeros lugares deportivos · revisión financiera'));
     list.append(node('p',review.summary.confirmedCandidates+' de '+review.summary.totalCandidates+
-      ' folios tienen pago completo validado.','hint'));
+      ' quinielas tienen pago completo validado.','hint'));
     for(const entry of review.candidates){
       const card=node('div','','winner-pay-card');
-      card.append(node('strong',entry.participant+' · '+entry.folio));
+      card.append(node('strong',entry.participant+' · '+entry.folio+' · Quiniela '+entry.combinationIndex+' · '+String(entry.combination||'').split('').join(' ')));
       card.append(node('p',entry.bestScore+' aciertos · Pago '+
         (entry.fullPaymentValidated?'COMPLETO Y VALIDADO':'PENDIENTE DE CONCILIACIÓN'),
         entry.fullPaymentValidated?'hint':'hint warning'));
@@ -98,13 +98,13 @@ async function exportWinnerPaymentReview(){
     // Descargar datos recientes en vez de reutilizar una vista que pudo quedar desactualizada.
     const data=await request('/api/admin/results/'+encodeURIComponent(id)+'/payment-review');
     if(!data.paymentReview)throw Error('No existe la conciliación de pagos.');
-    const header=['Jornada','Posición','Folio','Participante','Aciertos','Importe MXN',
+    const header=['Jornada','Posición','Folio','Quiniela','Combinación','Participante','Aciertos','Importe MXN',
       'Validado MXN','Por revisar MXN','Saldo MXN','Pago completo validado','Primer lugar deportivo'];
-    const leaders=new Set(data.paymentReview.candidates.map(x=>x.folio));
-    const rows=data.paymentReview.entries.map(x=>[data.round.name,x.rank,x.folio,x.participant,
+    const leaders=new Set(data.paymentReview.candidates.map(x=>x.folio+'#'+x.combinationIndex));
+    const rows=data.paymentReview.entries.map(x=>[data.round.name,x.rank,x.folio,x.combinationIndex,x.combination,x.participant,
       x.bestScore,(x.requiredCents/100).toFixed(2),(x.validatedCents/100).toFixed(2),
       (x.reviewingCents/100).toFixed(2),(x.outstandingCents/100).toFixed(2),
-      x.fullPaymentValidated?'SI':'NO',leaders.has(x.folio)?'SI':'NO']);
+      x.fullPaymentValidated?'SI':'NO',leaders.has(x.folio+'#'+x.combinationIndex)?'SI':'NO']);
     const quote=value=>{
       let text=String(value??'');
       if(/^[\s\t\r\n]*[=+@-]/.test(text))text="'"+text;

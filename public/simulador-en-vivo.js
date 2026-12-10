@@ -123,7 +123,7 @@ async function loadLiveRows(){
   liveData=data;
   const badge=el('liveBadge');badge.textContent=data.official?'CLASIFICACIÓN OFICIAL':'EN VIVO · PROVISIONAL';
   const summary=el('liveStats');summary.classList.remove('hide');
-  summary.textContent=`${data.round.name} · ${data.totalRegistered} folios registrados · ${data.scoredMatches}/${data.expectedMatches} partidos puntuados`;
+  summary.textContent=`${data.round.name} · ${data.totalRegistered} quinielas registradas · ${data.scoredMatches}/${data.expectedMatches} partidos puntuados`;
   let message=(data.official?'Resultados definitivos.':'Resultados provisionales; pueden cambiar al ingresar nuevos folios o marcadores.');
   if(!data.published)message+=' El administrador aún no publica marcadores: se muestran folios pendientes, sin aciertos.';
   if(data.requiresManualReview)message+=' ATENCIÓN: múltiples suspendidos; el comodín no se suma hasta la revisión.';
@@ -141,12 +141,12 @@ function paintRanking(){
  for(const item of rows.slice(start,start+PAGE_SIZE)){
   const row=mk('div',undefined,'leader-row');const left=mk('div');
   left.append(mk('strong',(item.rank?'#'+item.rank+' · ':'')+(item.participant||'Participante')));
-  left.append(mk('small','Folio: '+item.folio+' · '+item.combinationsCount+' combinaciones'));
+  left.append(mk('small','Folio: '+item.folio+' · Quiniela '+item.combinationIndex+' · '+String(item.combination||'').split('').join(' ')));
   row.append(left,mk('div',liveData.scoredMatches?item.bestScore+' / '+liveData.scoredMatches:'Pendiente','score'));
   target.append(row);
  }
  if(!rows.length)target.append(mk('p','No hay participaciones que coincidan con la búsqueda.','muted'));
- el('livePageLabel').textContent=`${rows.length} folios · página ${page+1} de ${pages}`;
+ el('livePageLabel').textContent=`${rows.length} quinielas · página ${page+1} de ${pages}`;
  el('prevPage').disabled=page===0;el('nextPage').disabled=page>=pages-1;
 }
 el('liveRound').onchange=()=>{selectedRound=el('liveRound').value;page=0;liveData=null;loadLiveRows();};

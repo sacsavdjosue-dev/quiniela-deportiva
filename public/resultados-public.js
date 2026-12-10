@@ -109,7 +109,7 @@ async function loadPublicResults(id){
   el('matchesSection').hidden=false;
   const list=el('rankingResults');list.replaceChildren();
   el('rankingDescription').textContent=data.scoredMatches?
-   'Se comparan las combinaciones de cada folio contra los encuentros puntuados.':
+   'Cada quiniela compite por separado; el folio identifica al participante.':
    'Todavía no hay encuentros puntuables; no se asignan posiciones.';
   if(!data.scoredMatches){list.append(make('p','Sin puntuaciones disponibles.','note'))}
   else if(!data.rankings.length){list.append(make('p','No hay participaciones registradas.','note'))}
@@ -117,7 +117,7 @@ async function loadPublicResults(id){
    const row=make('div','','person');
    const left=make('div','');
    left.append(make('strong','#'+person.rank+' · '+person.participant));
-   left.append(make('small','Folio: '+person.folio+' · '+person.bestCombinationsCount+' combinación(es) con ese puntaje'));
+   left.append(make('small','Folio: '+person.folio+' · Quiniela '+person.combinationIndex+' · '+String(person.combination||'').split('').join(' ')));
    row.append(left,make('span',person.bestScore+' / '+data.scoredMatches,'score'));
    list.append(row);
   }

@@ -1,4 +1,5 @@
 import {reconcileRankingPayments} from './results-payment-reconcile.js';
+import {scoreByQuiniela} from './ranking-por-quiniela.js';
 // CONCILIACION_PAGOS_GANADORES_V2
 // RESULTADOS_GANADORES_V1
 // Captura administrativa por jornada, comodin y clasificacion publica sin datos financieros.
@@ -56,63 +57,8 @@ export function validateRoundResults(raw, matchCount, status) {
 // Cada combinacion (secuencia L/E/V) es independiente. El comodin solo puntua
 // cuando al menos un encuentro normal esta suspendido. Nunca puntua por si solo.
 export function scoreRound(outcomes, bets) {
-  const regular = outcomes.slice(0, -1);
-  const suspended = regular.filter(x => x === 'S').length;
-  const effective = [];
-  for (let i = 0; i < regular.length; i++) {
-    if (OUTCOMES.has(regular[i])) effective.push([i, regular[i]]);
-  }
-  if (suspended > 0 && OUTCOMES.has(outcomes[outcomes.length - 1]))
-    effective.push([outcomes.length - 1, outcomes[outcomes.length - 1]]);
-
-  const ranking = [];
-  for (const bet of bets) {
-    const combos = Array.isArray(bet.combinations) ? bet.combinations : [];
-    let best = -1, bestCount = 0;
-    const bestExamples = [];
-    for (const combination of combos) {
-      if (typeof combination !== 'string' || combination.length !== outcomes.length ||
-          !/^[LEV]+$/.test(combination)) continue;
-      let points = 0;
-      for (const [index, result] of effective) if (combination[index] === result) points++;
-      if (points > best) {
-        best = points; bestCount = 1;
-        bestExamples.length = 0;
-        bestExamples.push(combination);
-      } else if (points === best) {
-        bestCount++;
-        if (bestExamples.length < MAX_RANKING_COMBINATIONS_TO_SHOW)
-          bestExamples.push(combination);
-      }
-    }
-    ranking.push({
-      folio: bet.folio,
-      participant: bet.name,
-      bestScore: Math.max(0, best),
-      combinationsCount: combos.length,
-      bestCombinationsCount: bestCount,
-      bestCombinations: bestExamples,
-      registeredAt: bet.created_at
-    });
-  }
-  ranking.sort((a, b) => b.bestScore - a.bestScore ||
-    String(a.registeredAt).localeCompare(String(b.registeredAt)) ||
-    a.folio.localeCompare(b.folio));
-  let lastScore = null, rank = 0;
-  for (let i = 0; i < ranking.length; i++) {
-    const row = ranking[i];
-    if (row.bestScore !== lastScore) rank = i + 1;
-    row.rank = rank;
-    lastScore = row.bestScore;
-  }
-  return {
-    scoredMatches: effective.length,
-    expectedMatches: regular.length,
-    suspendedMatches: suspended,
-    requiresManualReview: suspended > 1,
-    rankings: ranking,
-    leaders: effective.length && ranking[0]?.bestScore > 0 ? ranking.filter(r => r.rank === 1) : []
-  };
+  // V14: cada combinacion registrada compite individualmente.
+  return scoreByQuiniela(outcomes, bets);
 }
 
 function responseSettings(round, stored) {
@@ -286,6 +232,7 @@ export async function installResults(app, pool, requireAdmin) {
       // individuales. El detalle de combinaciones queda en la vista administrativa.
       const publicRow = item => ({
         rank: item.rank, participant: item.participant, folio: item.folio,
+        combinationIndex: item.combinationIndex, combination: item.combination,
         bestScore: item.bestScore, bestCombinationsCount: item.bestCombinationsCount
       });
       res.set('Cache-Control', 'no-store');

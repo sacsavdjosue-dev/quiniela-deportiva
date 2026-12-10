@@ -198,7 +198,7 @@ async function loadOfficialRanking(id,call=++officialRequest) {
     if(call!==officialRequest) return;
     const summary=el('officialSummary');
     summary.replaceChildren(make('strong',data.round.name+' · Clasificación definitiva'),
-      make('p','Encuentros puntuados: '+data.scoredMatches+' · Folios registrados: '+data.rankings.length));
+      make('p','Encuentros puntuados: '+data.scoredMatches+' · Quinielas registradas: '+data.rankings.length));
     summary.hidden=false;
     if (data.leaders.length) {
       container.append(make('h3','🏆 Primer lugar por aciertos'));
@@ -208,7 +208,7 @@ async function loadOfficialRanking(id,call=++officialRequest) {
     for (const entry of data.rankings) {
       const row=make('div',undefined,'official-ranking-row');
       row.append(make('strong','#'+entry.rank+' · '+entry.participant));
-      row.append(make('small','Folio '+entry.folio+' · '+entry.bestScore+'/'+data.scoredMatches+' aciertos'));
+      row.append(make('small','Folio '+entry.folio+' · Quiniela '+entry.combinationIndex+' · '+String(entry.combination||'').split('').join(' ')+' · '+entry.bestScore+'/'+data.scoredMatches+' aciertos'));
       container.append(row);
     }
     el('officialMessage').textContent='Lista oficial publicada. Los empates comparten posición. La verificación de pagos y premios se realiza por separado.';

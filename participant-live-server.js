@@ -39,6 +39,7 @@ export function publicLiveSnapshot({round, results, bets}) {
     rankings: ranking.rankings.map(item => ({
       rank: ranking.scoredMatches ? item.rank : null,
       folio: item.folio,
+      combinationIndex: item.combinationIndex, combination: item.combination,
       // Los nombres de borradores no publicados no se exponen públicamente.
       participant: published ? item.participant : null,
       bestScore: item.bestScore,

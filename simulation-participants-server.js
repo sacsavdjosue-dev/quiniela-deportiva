@@ -2,6 +2,7 @@
 // Lee las quinielas de la jornada activa para puntuar una simulacion en memoria.
 // No guarda ni modifica pronosticos, marcadores, pagos o resultados oficiales.
 // Se muestra nombre, folio, puntaje y UNA combinación máxima. Sin teléfonos ni pagos.
+import {scoreByQuiniela} from './ranking-por-quiniela.js';
 const VALID_PICK = new Set(['L','E','V']);
 
 export function validateParticipantSimulation(raw, count) {
@@ -18,46 +19,7 @@ export function validateParticipantSimulation(raw, count) {
 // El mejor puntaje de cada folio puede obtenerse sin expandir combinaciones:
 // cada pronostico de dobles/triples es una eleccion independiente por partido.
 export function scoreParticipantSimulations(outcomes, bets, showNames=false) {
-  const regular = outcomes.slice(0,-1);
-  const suspended = regular.filter(x => x === 'S').length;
-  const checks = [];
-  regular.forEach((result,i) => { if (VALID_PICK.has(result)) checks.push([i,result]); });
-  if (suspended === 1 && VALID_PICK.has(outcomes.at(-1)))
-    checks.push([outcomes.length-1,outcomes.at(-1)]);
-  const rankings = bets.map(bet => {
-    const groups = Array.isArray(bet.selections) ? bet.selections : [];
-    const valid = groups.length === outcomes.length && groups.every(g =>
-      Array.isArray(g) && g.length > 0 && g.every(x => VALID_PICK.has(x)));
-    const points = valid ? checks.reduce((n,[i,result]) => n + Number(groups[i].includes(result)),0) : 0;
-    // QUINIELA_SIMULADOR_MEJOR_COMBINACION_V5: construir una combinación que
-    // existe en la expansión cartesiana original de selecciones del folio.
-    // Si un partido puntúa y el resultado está entre sus pronósticos, elegirlo;
-    // en los demás encuentros, elegir la primera opción según L/E/V.
-    const options = valid ? groups.map(group => ['L','E','V'].filter(x => group.includes(x))) : [];
-    const scoredByIndex = new Map(checks);
-    const bestCombination = valid && checks.length ? options.map((choices,i) => {
-      const expected = scoredByIndex.get(i);
-      return expected && choices.includes(expected) ? expected : choices[0];
-    }).join('') : null;
-    // Las alternativas no puntuadas, o sin pronóstico acertado, empatan en puntos.
-    const bestCombinationsCount = valid && checks.length ? options.reduce((n,choices,i) => {
-      const expected = scoredByIndex.get(i);
-      return n * (expected && choices.includes(expected) ? 1 : choices.length);
-    },1) : 0;
-    return {participant:String(bet.name),folio:String(bet.folio),bestScore:points,
-      bestCombination,bestCombinationsCount,registeredAt:bet.created_at || ''};
-  });
-  rankings.sort((a,b) => b.bestScore-a.bestScore ||
-    String(a.registeredAt).localeCompare(String(b.registeredAt)) || a.folio.localeCompare(b.folio));
-  let previous = null, rank = 0;
-  rankings.forEach((r,i) => {
-    if (r.bestScore !== previous) rank = i+1;
-    r.rank = checks.length ? rank : null;
-    previous = r.bestScore;
-    delete r.registeredAt;
-  });
-  return {scoredMatches:checks.length, expectedMatches:outcomes.length-1,
-    totalRegistered:rankings.length,rankings};
+  return scoreByQuiniela(outcomes, bets);
 }
 
 // QUINIFUT_SIMULADOR_OFICIALES_FIJOS_V12
@@ -113,7 +75,7 @@ export function installSimulationParticipants(app,pool) {
           return res.status(409).json({error:'Un resultado oficial publicado cambió. Actualiza el simulador para continuar.',officialChanged:true});
         }
       }
-      const bets=await pool.query('SELECT folio,name,selections,created_at FROM bets WHERE round_id=$1 ORDER BY id',[round.id]);
+      const bets=await pool.query('SELECT folio,name,selections,combinations,created_at FROM bets WHERE round_id=$1 ORDER BY id',[round.id]);
       const result=scoreParticipantSimulations(outcomes,bets.rows,true);
       res.set('Cache-Control','no-store');
       res.json({round:{id:Number(round.id),name:round.name},status:'SIMULADO_NO_OFICIAL',...result});

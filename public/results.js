@@ -220,8 +220,8 @@ function renderRankingResults(data) {
   for (const entry of data.rankings) {
     const row = resultsText('div', '', 'results-ranking-entry');
     row.append(resultsText('strong', '#' + entry.rank + ' · ' + entry.participant));
-    row.append(resultsText('p', 'Folio: ' + entry.folio + ' · Mejor resultado: ' + entry.bestScore +
-      '/' + data.scoredMatches + ' · Combinaciones con ese puntaje: ' + entry.bestCombinationsCount, 'hint'));
+    row.append(resultsText('p', 'Folio: ' + entry.folio + ' · Quiniela ' + entry.combinationIndex +
+      ' · Aciertos: ' + entry.bestScore + '/' + data.scoredMatches, 'hint'));
     const detail = document.createElement('details');
     const summary = resultsText('summary', 'Ver mejores combinaciones');
     const pre = resultsText('pre', entry.bestCombinations.map(x => x.split('').join(' ')).join('\n'), 'results-combinations');

@@ -16,13 +16,15 @@ export function reconcileRankingPayments(ranking, paymentRows) {
     const reviewingCents = safeNonnegativeCents(p.reviewing_cents);
     const outstandingCents = Math.max(0,requiredCents-validatedCents);
     return {
-      folio:item.folio,participant:item.participant,rank:item.rank,bestScore:item.bestScore,
+      folio:item.folio,combinationIndex:item.combinationIndex,combination:item.combination,
+      participant:item.participant,rank:item.rank,bestScore:item.bestScore,
       requiredCents,validatedCents,reviewingCents,outstandingCents,
       fullPaymentValidated:requiredCents > 0 && validatedCents >= requiredCents
     };
   });
-  const leaders = new Set(ranking.leaders.map(x => String(x.folio)));
-  const candidates = entries.filter(item => leaders.has(String(item.folio)));
+  const key = x => String(x.folio)+'#'+String(x.combinationIndex);
+  const leaders = new Set(ranking.leaders.map(key));
+  const candidates = entries.filter(item => leaders.has(key(item)));
   const confirmedCandidates = candidates.filter(item => item.fullPaymentValidated).length;
   return {
     summary:{totalCandidates:candidates.length,confirmedCandidates,

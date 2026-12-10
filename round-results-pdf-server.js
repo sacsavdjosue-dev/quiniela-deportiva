@@ -151,7 +151,7 @@ export function buildRoundResultsPdf({round,outcomes,status='borrador',rankings,
   y=238;
   const header=()=>{
     page.rect(32,y-24,778,24,HEX.blue);
-    const headings=['POS.','PARTICIPANTE','FOLIO','ACIERTOS','MEJOR COMBINACIÓN','COINCID.'];
+    const headings=['POS.','PARTICIPANTE','FOLIO','ACIERTOS','COMBINACIÓN','QUINIELA'];
     headings.forEach((label,i)=>page.text(HEADER_X[i]+5,y-15,label,{size:i===4?8:7.8,bold:true,color:HEX.white}));
     y-=24;
   };
@@ -177,7 +177,7 @@ export function buildRoundResultsPdf({round,outcomes,status='borrador',rankings,
     folioLines.forEach((line,j)=>page.text(HEADER_X[2]+5,y-16-j*11,line,{size:8.5}));
     page.text(HEADER_X[3]+5,y-17,scoredMatches?`${row.bestScore??0}/${scoredMatches}`:'Pendiente',{size:9,bold:true,color:HEX.green});
     comboLines.forEach((line,j)=>page.text(HEADER_X[4]+5,y-16-j*11,line,{size:8.7}));
-    page.text(HEADER_X[5]+5,y-17,scoredMatches?String(row.bestCombinationsCount??0):'-',{size:9});
+    page.text(HEADER_X[5]+5,y-17,scoredMatches?String(row.combinationIndex??'-'):'-',{size:9});
     y-=height;
   }
   for(let n=0;n<pages.length;n++){

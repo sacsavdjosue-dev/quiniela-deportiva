@@ -22,6 +22,7 @@ const safePublicRow = entry => ({
   rank: entry.rank,
   participant: entry.participant,
   folio: entry.folio,
+  combinationIndex: entry.combinationIndex, combination: entry.combination,
   bestScore: entry.bestScore,
   bestCombinationsCount: entry.bestCombinationsCount
 });
